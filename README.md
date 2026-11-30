@@ -78,4 +78,4 @@ $vectomochi 使用微软 PowerPoint，把这张图重绘为可编辑矢量图，
 也可以指定「使用 WPS PPT」或「只要一页纯矢量版」。未指定软件时，智能体会先询问。
 ---
 
-本项目基于 [fatdog-pro/image-ppt](https://github.com/fatdog-pro/image-ppt) 修改与扩展，感谢原项目的开源贡献。
+本项目基于 [fatdog-pro/image-ppt](https://github.com/fatdog-pro/image-ppt) 修改与扩展。
