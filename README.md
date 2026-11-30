@@ -66,7 +66,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -X utf8 scripts/configure_runtime.py --output runtime-profile.json --json
 ```
 
-如果使用自定义技能目录，请替换安装位置。运行配置在本机生成，不要复制其他电脑的 `.venv` 或 `runtime-profile.json`。
+如果使用自定义技能目录，请替换安装位置。
 
 ### 2. 上传图片并调用
 
