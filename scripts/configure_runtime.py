@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Detect the local figcraft host and persist a non-secret runtime profile."""
+"""Detect the local vectomochi host and persist a non-secret runtime profile."""
 
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ def detect() -> dict:
     host = None
     return {
         "schemaVersion": 3,
-        "skillId": "figcraft",
+        "skillId": "vectomochi",
         "recognitionProvider": "current-codex-agent",
         "externalRecognitionApiRequired": False,
         "credentialRequired": False,

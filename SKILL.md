@@ -1,9 +1,9 @@
 ---
-name: figcraft
+name: vectomochi
 description: "作者：fengao。图片转可编辑矢量PPT，支持微软PowerPoint和WPS PPT，无需配置API，依靠所用智能体的多模态模型进行识图。"
 ---
 
-# FigCraft
+# VectoMochi
 
 Use the model serving this conversation to read images and design geometry. Recognition stays in the conversation; local helpers create native objects. No additional recognition service, key, fixed model or subprocess agent is needed.
 
@@ -43,12 +43,12 @@ Live mode defaults to manual saving. Do not call Save, SaveAs, checkpoint saves,
 
 Read [live authoring details](references/live-authoring.md) for the queue schema, checkpoints and failure handling. Read [the SVG contract](references/workflow.md) before composing fragments. Figure planning and recognition may precede drawing; describe only actual object creation as live drawing.
 
-If a complete approved SVG already exists, `scripts/run_figcraft.py --input-svg <master.svg> --output-root <output> --mode live --host-application <powerpoint|wps>` creates its native objects one by one in a visible new document in the selected editor. This is live construction from a plan; it does not claim recognition occurred during construction.
+If a complete approved SVG already exists, `scripts/run_vectomochi.py --input-svg <master.svg> --output-root <output> --mode live --host-application <powerpoint|wps>` creates its native objects one by one in a visible new document in the selected editor. This is live construction from a plan; it does not claim recognition occurred during construction.
 
 ## Other output routes
 
 - `--mode file` uses local OOXML for editable PPTX without desktop automation. It preserves compound contours and holes. Use it when PowerPoint is unavailable, on macOS/Linux, for unsupported live contours, or with `--input-pptx <saved-deck>` and optional `--slide-index <1-based-index>`; 0 appends a blank slide. Preserve the original file. File-only output does not show live drawing.
-- For image jobs, `run_figcraft.py --input-image <reference> --recognized-svg <agent-authored.svg> --output-root <output> --host-application <powerpoint|wps>` records provenance. Without --recognized-svg it returns needs_codex_vision, a handoff for this agent; no recognition or completed PPTX has occurred.
+- For image jobs, `run_vectomochi.py --input-image <reference> --recognized-svg <agent-authored.svg> --output-root <output> --host-application <powerpoint|wps>` records provenance. Without --recognized-svg it returns needs_codex_vision, a handoff for this agent; no recognition or completed PPTX has occurred.
 - `--text-manifest <json>` merges live labels into geometry-only SVG. Do not merge the same labels twice.
 - `--application ai` retains optional local Illustrator output. Read [backend notes](references/backends.md) before using it. Support depends on the installed application; Microsoft PowerPoint live drawing and the two-page fidelity workflow have been verified in this version. The WPS compatibility route is retained; verify it in the target environment. WPS uses bounded-error editable polylines for curves; see [WPS compatibility](references/wps-compatibility.md).
 

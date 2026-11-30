@@ -29,7 +29,7 @@ def atomic_json(path: Path, value: dict) -> None:
 def new_job(root: Path) -> Path:
     root.mkdir(parents=True, exist_ok=True)
     for number in range(1, 100000):
-        candidate = root / f'figcraft_{number}'
+        candidate = root / f'vectomochi_{number}'
         try:
             candidate.mkdir()
             return candidate
@@ -94,7 +94,7 @@ def start(root: Path, view_box: list[float], step_ms=0, timeout=600, job_dir: Pa
     queue.touch(exist_ok=False)
     append_records(queue, [{'type': 'canvas', 'view_box': view_box}])
     meta = {
-        'skill': 'figcraft', 'mode': 'live', 'recognition_provider': 'current-codex-agent',
+        'skill': 'vectomochi', 'mode': 'live', 'recognition_provider': 'current-codex-agent',
         'save_mode': save_mode,
         'host_application': host_application,
         'view_box': view_box, 'queue_path': str(queue), 'output_pptx': str(output),
@@ -155,7 +155,7 @@ def submit(folder: Path, cache_path: Path) -> dict:
         for index, atom in enumerate(atoms, start=meta['submitted_atoms'] + 1):
             atom = dict(atom)
             former_name = atom.get('objectName')
-            atom['objectName'] = f'FIGCRAFT_LIVE_{index:06d}'
+            atom['objectName'] = f'VECTOMOCHI_LIVE_{index:06d}'
             records.append({'type': 'atom', 'atom': atom})
             mapping.append({'normalizer_name': former_name, 'live_name': atom['objectName'],
                             'source_id': atom.get('sourceId'), 'live_index': index})
@@ -186,7 +186,7 @@ def submit_svg(folder: Path, svg: Path) -> dict:
         if validation.get('status') != 'PASS':
             raise ValueError(f'Invalid vector fragment: {validation}')
         prepare = subprocess.run([sys.executable, '-X', 'utf8', str(SCRIPTS / 'prepare_geometry_cache.py'), '--input', str(svg),
-                                  '--output-dir', temporary, '--job-id', 'figcraft_live'],
+                                  '--output-dir', temporary, '--job-id', 'vectomochi_live'],
                                  capture_output=True, text=True, encoding='utf-8')
         if prepare.returncode:
             raise ValueError(prepare.stderr or prepare.stdout)

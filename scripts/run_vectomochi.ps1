@@ -30,7 +30,7 @@ if (-not $pythonExe) {
     if (Test-Path -LiteralPath $candidate) { $pythonExe = $candidate }
     else { $pythonExe = (Get-Command python -ErrorAction Stop).Source }
 }
-$arguments = @('-X', 'utf8', (Join-Path $PSScriptRoot 'run_figcraft.py'), '--output-root', $OutputRoot, '--application', $Application, '--slide-index', [string]$SlideIndex)
+$arguments = @('-X', 'utf8', (Join-Path $PSScriptRoot 'run_vectomochi.py'), '--output-root', $OutputRoot, '--application', $Application, '--slide-index', [string]$SlideIndex)
 $arguments += @('--mode', $Mode, '--step-delay-ms', [string]$StepDelayMs)
 $arguments += @('--save-mode', $SaveMode)
 if ($HostApplication) { $arguments += @('--host-application', $HostApplication) }

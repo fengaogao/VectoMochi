@@ -301,7 +301,7 @@ def _batches(cache, atoms):
     if not atoms:
         return []
     # Reuse the package's canonical batching contract without changing it.
-    spec = importlib.util.spec_from_file_location("_figcraft_batch_contract", Path(__file__).with_name("prepare_geometry_cache.py"))
+    spec = importlib.util.spec_from_file_location("_vectomochi_batch_contract", Path(__file__).with_name("prepare_geometry_cache.py"))
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     result = module.build_batches(atoms, str(cache.get("job_id", "live_normalized")),
@@ -332,7 +332,7 @@ def normalize(cache: dict, tolerance: float = 0.02) -> tuple[dict, dict]:
 
     def append_atom(atom, record, role, paint_index=None, piece_index=None):
         atom = copy.deepcopy(atom)
-        name = str(atom.get("objectName") or "FIGCRAFT_LIVE")
+        name = str(atom.get("objectName") or "VECTOMOCHI_LIVE")
         stem, k = name, 1
         while name in used_names:
             name = f"{stem}_{k}"

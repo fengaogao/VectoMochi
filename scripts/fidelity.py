@@ -292,7 +292,7 @@ def file_pair(prepared_path, input_path, output_path):
         raise ValueError('The source vector page contains pictures; do not label it pure vector')
     if source._element.find(qn('p:timing')) is not None:
         raise ValueError('Animated source slides are not supported by this figure workflow')
-    marker = f'figcraft:fidelity:{source.slide_id}'
+    marker = f'vectomochi:fidelity:{source.slide_id}'
     if any(s._element.cSld.get('name', '').startswith(marker) for s in prs.slides):
         raise ValueError('A fidelity copy already exists for this source slide')
     canvas = p['view_box']

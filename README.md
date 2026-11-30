@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🎨 FigCraft
+# 🎨 VectoMochi
 
 **让图片里的图表，变成可以继续编辑的 PPT。**
 
@@ -12,7 +12,7 @@
 
 </div>
 
-FigCraft 是一个面向多模态智能体的本地技能，将流程图、研究框架图和信息图重建为可编辑的形状、连线与文字。图片理解由当前智能体完成，本地脚本负责绘制与校验。
+VectoMochi 是一个面向多模态智能体的本地技能，将流程图、研究框架图和信息图重建为可编辑的形状、连线与文字。图片理解由当前智能体完成，本地脚本负责绘制与校验。
 
 ## 🖼️ 效果展示
 
@@ -40,7 +40,7 @@ FigCraft 是一个面向多模态智能体的本地技能，将流程图、研�
 
 **上传图片 → 选择软件 → 矢量重绘 → 原图对照 → 局部优化 → 双页交付**
 
-| 步骤 | FigCraft 做什么 |
+| 步骤 | VectoMochi 做什么 |
 | :--- | :--- |
 | 📥 理解原图 | 识别布局、文字、连接关系与复杂图例，确认使用 PowerPoint 或 WPS。 |
 | ✏️ 绘制矢量 | 在新文稿中分步创建原生对象，保留可编辑文字与图形。 |
@@ -56,11 +56,11 @@ FigCraft 是一个面向多模态智能体的本地技能，将流程图、研�
 
 ### 1. 安装技能
 
-将仓库克隆到技能目录，文件夹名称使用小写 `figcraft`：
+将仓库克隆到技能目录，文件夹名称使用小写 `vectomochi`：
 
 ```powershell
-git clone https://github.com/fengaogao/FigCraft.git "$HOME/.codex/skills/figcraft"
-Set-Location "$HOME/.codex/skills/figcraft"
+git clone https://github.com/fengaogao/VectoMochi.git "$HOME/.codex/skills/vectomochi"
+Set-Location "$HOME/.codex/skills/vectomochi"
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-runtime.txt
 .\.venv\Scripts\python.exe -X utf8 scripts/configure_runtime.py --output runtime-profile.json --json
@@ -71,9 +71,11 @@ python -m venv .venv
 ### 2. 上传图片并调用
 
 ```text
-$figcraft 使用微软 PowerPoint，把这张图重绘为可编辑矢量图，
+$vectomochi 使用微软 PowerPoint，把这张图重绘为可编辑矢量图，
 并在第二页制作经过原图对照的图例保真版。
 ```
 
 也可以指定「使用 WPS PPT」或「只要一页纯矢量版」。未指定软件时，智能体会先询问。
 ---
+
+本项目基于 [fatdog-pro/image-ppt](https://github.com/fatdog-pro/image-ppt) 修改与扩展，感谢原项目的开源贡献。

@@ -25,7 +25,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-if($HostApplication -eq 'wps') { throw 'WPS_REQUIRES_ADAPTED_BACKEND|Use run_figcraft.py or live_session.py with --host-application wps; this legacy raw-cache helper cannot preserve WPS curves.' }
+if($HostApplication -eq 'wps') { throw 'WPS_REQUIRES_ADAPTED_BACKEND|Use run_vectomochi.py or live_session.py with --host-application wps; this legacy raw-cache helper cannot preserve WPS curves.' }
 
 function Get-OfficeRgb([int[]]$Rgb) {
     return [int]($Rgb[0] + (256 * $Rgb[1]) + (65536 * $Rgb[2]))

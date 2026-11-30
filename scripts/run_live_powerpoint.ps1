@@ -110,7 +110,7 @@ Add-Type -TypeDefinition @'
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
-public static class FigCraftLiveGeometry {
+public static class VectoMochiLiveGeometry {
  public struct P { public double X,Y; public P(double x,double y){X=x;Y=y;} }
  [DllImport("user32.dll")] public static extern bool RedrawWindow(IntPtr hwnd,IntPtr rect,IntPtr region,uint flags);
  static double Cross(P a,P b,P c){return (b.X-a.X)*(c.Y-a.Y)-(b.Y-a.Y)*(c.X-a.X);}
@@ -164,7 +164,7 @@ try { Add-Type -AssemblyName System.Windows.Forms } catch {}
 
 function Refresh-Live {
     try { [Windows.Forms.Application]::DoEvents() } catch {}
-    try { if ($script:app.HWND) { [void][FigCraftLiveGeometry]::RedrawWindow([IntPtr]$script:app.HWND,[IntPtr]::Zero,[IntPtr]::Zero,0x181) } } catch {}
+    try { if ($script:app.HWND) { [void][VectoMochiLiveGeometry]::RedrawWindow([IntPtr]$script:app.HWND,[IntPtr]::Zero,[IntPtr]::Zero,0x181) } } catch {}
     if ($StepDelayMs -gt 0) { Start-Sleep -Milliseconds $StepDelayMs }
 }
 function Save-Checkpoint([string]$Path) {
@@ -275,7 +275,7 @@ function Get-AtomPlan($Atom) {
         if (@($s.points).Count -lt 2) { throw 'A subpath requires at least two anchors.' }
         $nodes=New-Object 'System.Collections.Generic.List[double]'
         foreach ($p in $s.points) { foreach ($k in @('a','l','r')) { if (@($p.$k).Count -ne 2) { throw 'Each anchor needs a,l,r coordinate pairs.' };foreach ($v in $p.$k) { $d=[double]$v;if ([double]::IsNaN($d) -or [double]::IsInfinity($d)) { throw 'Non-finite path geometry.' };$nodes.Add($d) } } }
-        if ($s.closed) { $flat.Add([FigCraftLiveGeometry]::Flatten($nodes.ToArray(),$true,$tol));$closedIndices.Add($i) }
+        if ($s.closed) { $flat.Add([VectoMochiLiveGeometry]::Flatten($nodes.ToArray(),$true,$tol));$closedIndices.Add($i) }
     }
     $fills=New-Object 'System.Collections.Generic.List[object]'
     foreach ($paint in $Atom.paintParts) {
@@ -284,7 +284,7 @@ function Get-AtomPlan($Atom) {
             if ($closedIndices.Count -ne $Atom.subpaths.Count) { throw 'LIVE_TOPOLOGY_REJECTED|Filled open subpaths require explicit closure; use editable OOXML/file route or close the source path.' }
             $rule=if ($paint.fillRule) { [string]$paint.fillRule } else { 'nonzero' }
             if ($rule -notin @('nonzero','evenodd')) { throw "Unsupported fill rule: $rule" }
-            $effective=[FigCraftLiveGeometry]::Boundaries($flat.ToArray(),$rule,$tol)
+            $effective=[VectoMochiLiveGeometry]::Boundaries($flat.ToArray(),$rule,$tol)
             $indices=@($effective | ForEach-Object { $closedIndices[$_] })
             $fills.Add($indices)
         } else { $fills.Add(@()) }

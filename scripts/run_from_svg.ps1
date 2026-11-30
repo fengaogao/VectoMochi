@@ -1,2 +1,2 @@
-& (Join-Path $PSScriptRoot "run_figcraft.ps1") @args
+& (Join-Path $PSScriptRoot "run_vectomochi.ps1") @args
 exit $LASTEXITCODE

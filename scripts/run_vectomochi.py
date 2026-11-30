@@ -43,14 +43,14 @@ def run_python(name: str, *arguments: str) -> dict:
 def get_job(root: Path, name: str | None) -> tuple[str, Path]:
     root.mkdir(parents=True, exist_ok=True)
     if name is not None:
-        if not re.fullmatch(r'figcraft_[1-9][0-9]*', name):
-            raise ValueError('job-name must be figcraft_N with a positive integer N')
+        if not re.fullmatch(r'vectomochi_[1-9][0-9]*', name):
+            raise ValueError('job-name must be vectomochi_N with a positive integer N')
         path = root / name
         path.mkdir(exist_ok=True)
         return name, path
     number = 1
     while True:
-        candidate = f'figcraft_{number}'
+        candidate = f'vectomochi_{number}'
         try:
             path = root / candidate
             path.mkdir()
@@ -74,7 +74,7 @@ def copy_distinct(source: Path, target: Path) -> None:
 
 def execute(args: argparse.Namespace) -> dict:
     if args.application == 'ppt' and args.mode == 'live' and not args.host_application:
-        if args.job_name and re.fullmatch(r'figcraft_[1-9][0-9]*',args.job_name):
+        if args.job_name and re.fullmatch(r'vectomochi_[1-9][0-9]*',args.job_name):
             prior_path=args.output_root.expanduser().resolve()/args.job_name/'recognition-request.json'
             if prior_path.is_file():
                 prior_host=json.loads(prior_path.read_text(encoding='utf-8')).get('host_application')
@@ -87,7 +87,7 @@ def execute(args: argparse.Namespace) -> dict:
     image = args.input_image.expanduser().resolve() if args.input_image else None
     svg = args.input_svg or args.recognized_svg
     request_file = job / 'recognition-request.json'
-    provenance = {'skill': 'figcraft', 'recognition_provider': 'current-codex-agent',
+    provenance = {'skill': 'vectomochi', 'recognition_provider': 'current-codex-agent',
                   'external_recognition_api': False, 'job_name': name,'host_application':args.host_application}
     if image:
         if not image.is_file():
@@ -186,7 +186,7 @@ def execute(args: argparse.Namespace) -> dict:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description='figcraft: current-agent vision, local editable output')
+    parser = argparse.ArgumentParser(description='vectomochi: current-agent vision, local editable output')
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument('--input-image', type=Path)
     source.add_argument('--input-svg', type=Path)

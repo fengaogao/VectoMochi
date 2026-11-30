@@ -16,15 +16,15 @@ Match icon geometry to the source rather than substituting generic semantic equi
 
 ## Local scripts
 
-`run_figcraft.py --input-svg master.svg --output-root output --host-application <powerpoint|wps>`
+`run_vectomochi.py --input-svg master.svg --output-root output --host-application <powerpoint|wps>`
 
 The script validates SVG, prepares geometry and removes redundant duplicates. Windows uses actual native creation in the explicitly selected PowerPoint/WPS editor; --mode file writes native OOXML. To draw while still composing geometry, start the incremental session before authoring the complete SVG; see [live-authoring.md](live-authoring.md). The original source and any input deck remain unchanged. It reopens the resulting PPTX with the document library; that structural check does not by itself prove visual fidelity.
 
-`run_figcraft.py --input-image reference.png --output-root output --host-application <powerpoint|wps>`
+`run_vectomochi.py --input-image reference.png --output-root output --host-application <powerpoint|wps>`
 
 This creates a local handoff only. It returns `ok: false`, `status: needs_codex_vision`, the original image path, image dimensions and a job name. The agent then views the image and authors SVG, and resumes:
 
-`run_figcraft.py --input-image reference.png --recognized-svg master.svg --output-root output --job-name figcraft_1 --host-application <powerpoint|wps>`
+`run_vectomochi.py --input-image reference.png --recognized-svg master.svg --output-root output --job-name vectomochi_1 --host-application <powerpoint|wps>`
 
 With `--text-manifest text.json`, the recognized SVG must contain geometry only. Without it, include the live text in the recognized SVG itself. `--input-svg` can also consume a manifest under the same no-duplicate-label rule.
 

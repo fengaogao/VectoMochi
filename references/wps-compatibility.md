@@ -10,7 +10,7 @@ WPS Combine succeeds for native auto-shapes but rejects freeform pairs. Effectiv
 
 Native text, RGB/transparency, rotation, grouping, editable path geometry, true holes, PNG export and both animation sequence counters were tested. WPS text frames use full-width glyph estimates and the requested Far East font to avoid unwanted CJK wrapping. Simple property writes use explicit Single coordinates where required by WPS COM.
 
-The normal workflow is live_session.py or run_figcraft.py with --host-application wps. The older run_native_powerpoint.ps1 raw-cache helper is not the WPS route and rejects that selection with guidance to use the adapted bridge.
+The normal workflow is live_session.py or run_vectomochi.py with --host-application wps. The older run_native_powerpoint.ps1 raw-cache helper is not the WPS route and rejects that selection with guidance to use the adapted bridge.
 
 Default saving stays manual: no initial, per-object, completion or failure Save/SaveAs calls. Verification may export a PNG without saving the PPT. A failed drawing stays visibly open and unsaved. Only attach for recovery to the exact open FullName in the selected application. Do not change editor global settings or close unrelated documents.
 

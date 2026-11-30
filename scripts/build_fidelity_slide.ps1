@@ -70,7 +70,7 @@ try{
     }
     if($null -eq $deck){throw 'The exact session presentation is not open; do not attach to another deck.'}
     $source=$deck.Slides.Item([int]$prepared.slide_index)
-    $marker='figcraft_fidelity_'+$source.SlideID
+    $marker='vectomochi_fidelity_'+$source.SlideID
     foreach($slide in $deck.Slides){if($slide.Name.StartsWith($marker)){throw 'A fidelity copy already exists for this source page.'}}
     $canvas=@($prepared.view_box)
     if([math]::Abs(($deck.PageSetup.SlideWidth/$deck.PageSetup.SlideHeight)/($canvas[2]/$canvas[3])-1) -gt .001){

@@ -1,4 +1,4 @@
 interface:
-  display_name: "FigCraft"
+  display_name: "VectoMochi"
   short_description: "作者：fengao。图片转可编辑矢量PPT，并逐项对照原图制作局部图例保真副本，支持PowerPoint和WPS。"
-  default_prompt: "Use $figcraft to reconstruct my image in my chosen PowerPoint or WPS editor, verify the editable vector page and a separate source-icon fidelity copy, and leave saving to me."
+  default_prompt: "Use $vectomochi to reconstruct my image in my chosen PowerPoint or WPS editor, verify the editable vector page and a separate source-icon fidelity copy, and leave saving to me."

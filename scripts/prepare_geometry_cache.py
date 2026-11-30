@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Parse one figcraft SVG once and prepare resumable cached drawing batches."""
+"""Parse one vectomochi SVG once and prepare resumable cached drawing batches."""
 
 from __future__ import annotations
 
@@ -420,7 +420,7 @@ def parse_atom(element: ET.Element, transform: Transform, presentation: dict[str
             "kind": "text",
             "index": index,
             "sourceId": source_id,
-            "objectName": f"FIGCRAFT_CACHE_ATOM_{index:06d}",
+            "objectName": f"VECTOMOCHI_CACHE_ATOM_{index:06d}",
             "text": {
                 "contents": content,
                 "position": [rounded(mapped_x), rounded(mapped_y)],
@@ -455,7 +455,7 @@ def parse_atom(element: ET.Element, transform: Transform, presentation: dict[str
         "kind": "path",
         "index": index,
         "sourceId": source_id,
-        "objectName": f"FIGCRAFT_CACHE_ATOM_{index:06d}",
+        "objectName": f"VECTOMOCHI_CACHE_ATOM_{index:06d}",
         "subpaths": subpaths,
         "paintParts": parts,
         "complexity": complexity,
@@ -571,7 +571,7 @@ def build_batches(atoms: list[dict], job_id: str, min_size: int, max_size: int, 
         batches.append({
             "index": batch_index,
             "kind": kind,
-            "group_name": f"FIGCRAFT_CACHE_{job_id}_{batch_index:04d}",
+            "group_name": f"VECTOMOCHI_CACHE_{job_id}_{batch_index:04d}",
             "atom_indices": indices,
             "atomic_count": len(indices),
             "complexity": sum(atoms[index]["complexity"] for index in indices),
@@ -669,7 +669,7 @@ def prepare(input_svg: Path, output_dir: Path, job_id: str, min_size: int, max_s
         "cache_file": str(cache_path),
         "cache_sha256": cache_hash,
         "job_id": job_id,
-        "root_group_name": f"FIGCRAFT_CACHE_JOB_{job_id}",
+        "root_group_name": f"VECTOMOCHI_CACHE_JOB_{job_id}",
         "total_atoms": len(atoms),
         "batches": [
             {

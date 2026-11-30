@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cross-platform editable OOXML renderer for figcraft geometry caches.
+"""Cross-platform editable OOXML renderer for vectomochi geometry caches.
 
 Windows keeps the live COM renderer. This renderer exists for macOS and for
 headless validation where PowerPoint COM is unavailable. It appends native
