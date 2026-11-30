@@ -1,0 +1,28 @@
+# Machine-specific Python environment and detection output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+/runtime-profile.json
+
+# Generated output, caches and local configuration
+/output/
+/outputs/
+/artifacts/
+/build/
+/dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.log
+*.tmp
+*.bak
+.env
+.env.*
+
+# Editor and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,6 @@
+python-pptx>=1.0.2
+Pillow
+lxml
+fonttools>=4.61.1
+Shapely>=2.1.2
+PyYAML>=6.0.3

@@ -1,0 +1,46 @@
+{
+  "skillId": "figcraft",
+  "displayName": "FigCraft",
+  "recognitionProvider": "current-codex-agent",
+  "externalRecognitionApiRequired": false,
+  "credentialRequired": false,
+  "automaticDependencySync": false,
+  "outputBasenamePattern": "figcraft_N",
+  "geometryCacheSchema": 3,
+  "textManifestSchema": "1.0",
+  "drawingOrder": "literal-source-paint-order-back-to-front",
+  "preexistingObjects": "preserve",
+  "compoundPaths": "preserve; unsupported live cases stop explicitly",
+  "liveMode": "real-native-object-creation-with-incremental-jsonl-input",
+  "backends": {
+    "windowsDefault": "user-selected-powerpoint-or-wps",
+    "fileOnly": "editable-ooxml-saved-pptx",
+    "illustratorWindows": "windows-com",
+    "illustratorMacos": "applescript-jsx-unverified"
+  },
+  "license": "MIT",
+  "hostSelection": {
+    "required": true,
+    "choices": {
+      "1": "powerpoint",
+      "2": "wps"
+    },
+    "autoFallback": false,
+    "reuseWithinTask": true
+  },
+  "liveSaveMode": "manual",
+  "imageReconstruction": {
+    "defaultVersions": [
+      "editable-native-vector",
+      "duplicate-with-reviewed-original-icon-crops"
+    ],
+    "fidelityManifestSchema": 1,
+    "visualReview": "whole-native-render-and-every-complex-icon; current-agent-required",
+    "vectorSourcePreserved": true,
+    "rasterScope": "registered-local-icons-on-fidelity-copy-only",
+    "automaticWhiteRemoval": false,
+    "structuralSuccessIsVisualAcceptance": false,
+    "userScopeOverridesDefault": true
+  },
+  "author": "fengao"
+}
