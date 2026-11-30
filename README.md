@@ -85,15 +85,6 @@ $figcraft 使用微软 PowerPoint，把这张图重绘为可编辑矢量图，
 - **保真边界：** 字体、细节与渐变可能存在近似；裁片清晰度受原图分辨率限制。照片与实测数据图保留真实源图，不编造矢量内容。
 
 📚 [绘图流程](references/workflow.md) · [实时绘制](references/live-authoring.md) · [双页保真与局部替换](references/visual-fidelity.md) · [WPS 适配](references/wps-compatibility.md)
-
-运行图例保真回归测试：
-
-```powershell
-.\.venv\Scripts\python.exe -B -X utf8 -m unittest discover -s scripts -p test_fidelity.py -v
-```
-
-源码中的 `.gitignore` 已排除虚拟环境、本机运行配置、缓存和任务产物；`docs/images/` 仅保存展示用示例图。
-
 ---
 
 **FigCraft · 作者 fengao · [MIT License](LICENSE)**
