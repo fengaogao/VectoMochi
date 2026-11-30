@@ -4,7 +4,7 @@
 
 **让图片里的图表，变成可以继续编辑的 PPT。**
 
-🧩 原生矢量重绘 · 🔍 图例对照优化 · 🖥️ PowerPoint / WPS · 🔑 无需额外识图 API
+🧩 原生矢量重绘 · 🔍 图例对照优化 · 🖥️ PowerPoint / WPS 
 
 **作者：[fengao](https://github.com/fengaogao)** · [MIT License](LICENSE)
 
@@ -12,7 +12,7 @@
 
 </div>
 
-FigCraft 是一个面向多模态智能体的本地技能，将流程图、研究框架图和信息图重建为可编辑的形状、连线与文字。图片理解由当前智能体完成，本地脚本负责绘制与校验；无需另行配置识图服务或 API Key。
+FigCraft 是一个面向多模态智能体的本地技能，将流程图、研究框架图和信息图重建为可编辑的形状、连线与文字。图片理解由当前智能体完成，本地脚本负责绘制与校验。
 
 ## 🖼️ 效果展示
 
@@ -76,15 +76,4 @@ $figcraft 使用微软 PowerPoint，把这张图重绘为可编辑矢量图，
 ```
 
 也可以指定「使用 WPS PPT」或「只要一页纯矢量版」。未指定软件时，智能体会先询问。
-
-## ⚙️ 技术说明
-
-- **运行环境：** 能读取本地技能、理解图片并执行脚本的多模态智能体，以及 Python 和项目依赖。脚本本身不具备独立识图能力。
-- **实时绘图：** Windows + Microsoft PowerPoint / WPS 演示的 COM 接口；当前版本已验证 PowerPoint 16，WPS 的图例保真流程需在目标版本中验证。
-- **文件输出：** 提供不启动桌面软件的 OOXML 路线，生成可编辑 PPTX，仍需渲染检查。
-- **保真边界：** 字体、细节与渐变可能存在近似；裁片清晰度受原图分辨率限制。照片与实测数据图保留真实源图，不编造矢量内容。
-
-📚 [绘图流程](references/workflow.md) · [实时绘制](references/live-authoring.md) · [双页保真与局部替换](references/visual-fidelity.md) · [WPS 适配](references/wps-compatibility.md)
 ---
-
-**FigCraft · 作者 fengao · [MIT License](LICENSE)**
